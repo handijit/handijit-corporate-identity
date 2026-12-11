@@ -4,7 +4,7 @@ import { round, text } from './svg.ts';
 import { color, logos, tint } from './tokens.ts';
 
 // Building blocks of the cobalt surface, measured on the website's share image (src/libs/og-image.tsx in
-// handijit-frontend). Every size is a ratio of one base length, so the same piece scales from a 400 px profile
+// handijit-web). Every size is a ratio of one base length, so the same piece scales from a 400 px profile
 // image to a 1920 px meeting background or a 90 mm business card.
 
 const [, , MARK_W, MARK_H] = logos.mark.viewBox.split(' ').map(Number) as [number, number, number, number];

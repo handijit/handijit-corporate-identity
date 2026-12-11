@@ -1,5 +1,5 @@
 // Logo drawings the design package does not ship yet (it has the mark and the horizontal logo, see tokens.ts).
-// Copied verbatim from handijit-frontend: src/constants/brand-paths.constants.ts (vertical logo, plain mark) and
+// Copied verbatim from handijit-web: src/constants/brand-paths.constants.ts (vertical logo, plain mark) and
 // src/constants/wordmark-paths.constants.ts (two-line HAN / DİJİT wordmark next to the tile). Keep them in sync.
 
 export const verticalLogo = {

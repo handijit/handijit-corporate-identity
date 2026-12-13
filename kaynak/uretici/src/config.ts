@@ -12,6 +12,7 @@ export const dir = {
   office: path.join(ROOT, '05-ofis'),
   digital: path.join(ROOT, '06-dijital'),
   developer: path.join(ROOT, '07-gelistirici'),
+  program: path.join(ROOT, '08-program'),
   inputs: path.join(ROOT, 'kaynak/uretici/girdi'),
 };
 

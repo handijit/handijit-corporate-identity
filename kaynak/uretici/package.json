@@ -9,6 +9,7 @@
   },
   "scripts": {
     "uret": "tsx src/index.ts",
+    "program": "tsx src/program.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

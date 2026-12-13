@@ -19,6 +19,7 @@ import { checkLegibility } from '../check.ts';
 import { brand, dir } from '../config.ts';
 import { HEADING } from '../brand.ts';
 import { wrap } from '../fonts.ts';
+import { ico } from '../icons.ts';
 import { getBrowser, png, write } from '../render.ts';
 import { round, svgDocument, text } from '../svg.ts';
 import { color, logos } from '../tokens.ts';
@@ -267,25 +268,6 @@ function iconSvg(size: number, { fullBleed = false, markRatio = 0.6 } = {}): str
   const x = (size - width * scale) / 2;
   const y = (size - height * scale) / 2;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><rect width="${size}" height="${size}" rx="${round(radius)}" fill="${color.primary}"/><g transform="translate(${round(x)} ${round(y)}) scale(${round(scale, 6)})"><path fill="${color.onSurface}" d="${body}"/><path fill="${color.accent}" d="${dot}"/></g></svg>`;
-}
-
-/** ICO container with PNG entries (every current browser reads PNG-in-ICO). */
-function ico(images: { size: number; png: Buffer }[]): Buffer {
-  const header = Buffer.alloc(6 + 16 * images.length);
-  header.writeUInt16LE(1, 2);
-  header.writeUInt16LE(images.length, 4);
-  let offset = header.length;
-  images.forEach(({ size, png: data }, index) => {
-    const entry = 6 + 16 * index;
-    header.writeUInt8(size, entry);
-    header.writeUInt8(size, entry + 1);
-    header.writeUInt16LE(1, entry + 4);
-    header.writeUInt16LE(32, entry + 6);
-    header.writeUInt32LE(data.length, entry + 8);
-    header.writeUInt32LE(offset, entry + 12);
-    offset += data.length;
-  });
-  return Buffer.concat([header, ...images.map(image => image.png)]);
 }
 
 /** Small sizes are rasterised by Chromium, as on the website, so the 16 px tab icon gets the same hinting. */

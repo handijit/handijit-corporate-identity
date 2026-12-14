@@ -1,4 +1,4 @@
-// Icon containers written by hand from PNG entries, so no icon tool is needed.
+// The ICO container written by hand from PNG entries, so no icon tool is needed.
 
 /** ICO container with PNG entries (every current browser and Windows since Vista read PNG-in-ICO). */
 export function ico(images: { size: number; png: Buffer }[]): Buffer {
@@ -18,32 +18,4 @@ export function ico(images: { size: number; png: Buffer }[]): Buffer {
     offset += data.length;
   });
   return Buffer.concat([header, ...images.map(image => image.png)]);
-}
-
-/** macOS icon types that hold a PNG, with their pixel size (as iconutil writes them). */
-export const ICNS_TYPES = [
-  ['icp4', 16],
-  ['icp5', 32],
-  ['ic11', 32],
-  ['ic12', 64],
-  ['ic07', 128],
-  ['ic13', 256],
-  ['ic08', 256],
-  ['ic14', 512],
-  ['ic09', 512],
-  ['ic10', 1024],
-] as const;
-
-/** ICNS container: 'icns' + total length, then one (type, length, PNG) element per entry, big-endian. */
-export function icns(entries: { type: string; png: Buffer }[]): Buffer {
-  const elements = entries.map(({ type, png }) => {
-    const head = Buffer.alloc(8);
-    head.write(type, 0, 'ascii');
-    head.writeUInt32BE(png.length + 8, 4);
-    return Buffer.concat([head, png]);
-  });
-  const head = Buffer.alloc(8);
-  head.write('icns', 0, 'ascii');
-  head.writeUInt32BE(8 + elements.reduce((sum, element) => sum + element.length, 0), 4);
-  return Buffer.concat([head, ...elements]);
 }

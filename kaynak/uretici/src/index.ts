@@ -2,11 +2,9 @@ import { buildPrint } from './assets/basili.ts';
 import { buildDigital } from './assets/dijital.ts';
 import { buildGuide } from './assets/kilavuz.ts';
 import { buildLogo } from './assets/logo.ts';
-import { buildPrograms } from './assets/program.ts';
 import { buildSlides } from './assets/sunum.ts';
 import { buildTokensCss } from './assets/tokenlar.ts';
 import { ROOT } from './config.ts';
-import { programs } from './programs.ts';
 import { closeBrowser, writtenFiles } from './render.ts';
 
 // Regenerates every asset of the pack from the design tokens, then the guide that shows them.
@@ -18,7 +16,6 @@ try {
   const print = await buildPrint();
   const slides = await buildSlides();
   await buildGuide({ logos, digital, print, slides });
-  await buildPrograms(programs);
 } finally {
   await closeBrowser();
 }

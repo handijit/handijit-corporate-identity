@@ -27,7 +27,7 @@ Node 24 veya üstü gerekir (TypeScript doğrudan Node ile çalışır). PDF'ler
 
 ## Program logoları
 
-Program logoları burada üretilmez: şablon ve üretim `@handijitcom/program-identity` paketindedir (program-docs `PLAN.md` D35). Eski harf logosu (`08-program`, `npm run program`) kaldırıldı.
+Program logoları burada üretilmez: şablon ve üretim `@handijitcom/program-identity` paketindedir (program-docs `ORTAK.md` §15).
 
 ## Değiştirme
 

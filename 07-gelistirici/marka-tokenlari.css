@@ -1,5 +1,5 @@
 /*
- * Han Dijit brand tokens · corporate identity 4.1
+ * Han Dijit brand tokens · corporate identity 4.2
  *
  * Generated, do not edit: run `npm run uret` in kaynak/uretici.
  * Source of truth: @handijitcom/ui/design (themes.light, scales, fonts); the website uses the same role names.
@@ -20,9 +20,9 @@
   --hd-text:           #091122; /* ink */
   --hd-text-2:         #515b6e;
   --hd-text-3:         #626c7f;
-  --hd-bg-page:        #f4f6fb;
+  --hd-bg-page:        #ffffff; /* white, as bg-surface */
   --hd-bg-surface:     #ffffff; /* paper */
-  --hd-border:         #dee3ed;
+  --hd-border:         #dee3ed; /* separates a card from the page */
 
   /* Cobalt surface: secondary text and rules (cobalt 50: 5.03:1 on cobalt 600) */
   --hd-surface-text-2: #ffffff;

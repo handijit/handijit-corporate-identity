@@ -23,9 +23,9 @@ const roles = [
   ['text', 'ink'],
   ['text-2', ''],
   ['text-3', ''],
-  ['bg-page', ''],
+  ['bg-page', 'white, as bg-surface'],
   ['bg-surface', 'paper'],
-  ['border', ''],
+  ['border', 'separates a card from the page'],
 ] as const;
 
 function scale(name: string, values: Record<string | number, string>): string[] {

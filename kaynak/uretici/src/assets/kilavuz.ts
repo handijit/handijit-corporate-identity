@@ -439,9 +439,8 @@ export async function buildGuide({ logos: logoSvgs, digital, print, slides }: In
     ['coral 700', coral[700], 'Beyazda mercan metin'],
   ]);
   const neutrals = row([
-    ['ink 0', ink[0], 'Kâğıt, kart'],
-    ['ink 50', ink[50], 'Sayfa'],
-    ['ink 200', ink[200], 'Çizgi'],
+    ['ink 0', ink[0], 'Sayfa, kâğıt, kart'],
+    ['ink 200', ink[200], 'Çizgi · kartı sayfadan ayırır'],
     ['ink 600', ink[600], 'İkincil metin'],
     ['ink 950', ink[950], 'Mürekkep'],
     ['siyah', '#000000', 'Tek renk ana dosyalar'],

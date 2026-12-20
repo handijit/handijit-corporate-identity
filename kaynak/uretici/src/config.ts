@@ -36,5 +36,5 @@ export const brand = {
   founder: { name: 'Ahmet İlhan', role: 'Kurucu' },
 } as const;
 
-export const GUIDE_VERSION = '4.0';
-export const GUIDE_DATE = 'Kasım 2026';
+export const GUIDE_VERSION = '4.1';
+export const GUIDE_DATE = 'Aralık 2026';

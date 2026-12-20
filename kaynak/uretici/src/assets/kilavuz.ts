@@ -412,14 +412,15 @@ export async function buildGuide({ logos: logoSvgs, digital, print, slides }: In
 
   const swatches = [
     swatch('Kobalt', 'primary · cobalt 600', color.primary, 'Markanın rengi: kobalt yüzey (kapak, kartvizit arka yüzü, sosyal medya), olağan eylem, bağlantı, karo ve uygulama ikonu.', color.onPrimary, ['Beyaz metin', color.onPrimary]),
-    swatch('Mercan', 'accent · coral 500', color.accent, 'Yalnızca nokta: işaretin noktası, başlığın noktası ve yüzey başına tek dönüşüm düğmesi.', color.onAccent, ['Mürekkep metin', color.onAccent]),
-    swatch('Mürekkep', 'text · ink 950', color.ink, 'Beyaz yüzeylerde metin, renkli logonun gövdesi, mercan düğmenin yazısı.', color.paper, ['Beyaz zemin', color.paper]),
+    swatch('Mercan', 'accent', color.accent, 'Yalnızca nokta: işaretin noktası, başlığın noktası ve yüzey başına tek dönüşüm düğmesi. Mercanın üstündeki yazı ve ikon beyazdır.', color.onAccent, ['Beyaz metin', color.onAccent]),
+    swatch('Mürekkep', 'text · ink 950', color.ink, 'Beyaz yüzeylerde metin ve renkli logonun gövdesi.', color.paper, ['Beyaz zemin', color.paper]),
   ].join('');
-  type Chip = readonly [string, string, string];
+  // A chip's text is the colour that reads best on it, unless its role names one (white on every coral fill).
+  type Chip = readonly [string, string, string, string?];
   const row = (chips: Chip[]) =>
     chips
-      .map(([token, hex, role]) => {
-        const textColor = contrast(hex, '#ffffff') >= contrast(hex, color.ink) ? '#ffffff' : color.ink;
+      .map(([token, hex, role, on]) => {
+        const textColor = on ?? (contrast(hex, '#ffffff') >= contrast(hex, color.ink) ? '#ffffff' : color.ink);
         return `<div style="background:${hex};color:${textColor}"><span>${token}</span><b>${hex}</b><span>${role}</span></div>`;
       })
       .join('');
@@ -432,13 +433,14 @@ export async function buildGuide({ logos: logoSvgs, digital, print, slides }: In
   ]);
   const coralRow = row([
     ['coral 50', coral[50], 'Yumuşak zemin'],
-    ['coral 400', coral[400], 'Düğme üzeri'],
-    ['coral 500', coral[500], 'Nokta · accent'],
+    ['accent', color.accent, 'Nokta · düğme', color.onAccent],
+    ['accent-hover', color.accentHover, 'Düğme üzeri', color.onAccent],
+    ['accent-active', color.accentActive, 'Düğme basılı', color.onAccent],
     ['coral 700', coral[700], 'Beyazda mercan metin'],
   ]);
   const neutrals = row([
     ['ink 0', ink[0], 'Kâğıt, kart'],
-    ['ink 25', ink[25], 'Sayfa'],
+    ['ink 50', ink[50], 'Sayfa'],
     ['ink 200', ink[200], 'Çizgi'],
     ['ink 600', ink[600], 'İkincil metin'],
     ['ink 950', ink[950], 'Mürekkep'],
@@ -504,13 +506,13 @@ ${section('b05', '05 · Kullanım', `<h2>Ölçü kuralları${stop}</h2><p class=
 
 ${section('b06', '06 · Renk', `<h2>Kobalt, mercan, mürekkep${stop}</h2><p class="lead">Marka üç renktir: kobalt, mercan ve mürekkep; nötrler mürekkebin açık tonlarıdır. Lacivert yok, turkuaz yok, başka bir renk tonu yok. Değerler web sitesinin tasarım tokenlarıdır (<span class="path">@handijitcom/ui/design</span>) ve bu paketteki her dosya oradan üretilir.</p><div class="cols c3">${swatches}</div>
 <h3 style="margin-top:48px">Kobalt basamakları</h3><p>Kobalt yüzeyde derinlik yalnızca kobaltın kendi koyu basamaklarından gelir: zemin cobalt 600'den 800'e iner, bilgi şeridi ve yüzeydeki karo cobalt 800'dür. Yüzeydeki bütün metin saf beyazdır: hiçbir açık ton cobalt 600 üstünde 4,5 : 1'i tutmuyor.</p><div class="sw-row">${cobaltRow}</div>
-<h3 style="margin-top:40px">Mercan basamakları</h3><p>Mercan nokta ve dönüşüm düğmesidir (coral 500). Beyaz zeminde mercan renkli küçük metin gerekiyorsa coral 700 kullanılır.</p><div class="sw-row">${coralRow}</div>
+<h3 style="margin-top:40px">Mercan basamakları</h3><p>Mercan (accent) nokta ve dönüşüm düğmesidir; düğmenin yazısı ve ikonu beyazdır, üzerine gelindiğinde ve basıldığında düğme koyulaşır. Beyaz zeminde mercan renkli küçük metin gerekiyorsa coral 700 kullanılır.</p><div class="sw-row">${coralRow}</div>
 <h3 style="margin-top:40px">Nötrler</h3><p>Nötrler mürekkebin (ink 950) açık basamaklarıdır. Beyaz yüzeylerde metin mürekkeptir. Saf siyah yalnızca tek renk ana dosyalarda ve siyah-beyaz belgelerde (teklif, <span lang="en">Word</span> antetli) kalır.</p><div class="sw-row">${neutrals}</div>
 <div class="tbl"><table><thead><tr><th>Kobalt yüzeyde metin</th><th>Renk</th><th>Kontrast</th><th>Kullanım</th></tr></thead><tbody>
 <tr><td>Başlık, değer</td><td class="num">beyaz</td><td class="num">${surfaceContrast(color.onSurface, color.primary)} · şeritte ${surfaceContrast(color.onSurface, color.surfaceStrip)}</td><td>Her boyutta</td></tr>
 <tr><td>İkincil metin, eyebrow, etiket</td><td class="num">beyaz</td><td class="num">${surfaceContrast(color.onSurface2, color.primary)} · şeritte ${surfaceContrast(color.onSurface2, color.surfaceStrip)}</td><td>Küçük metin için yeterli (≥ 4,5 : 1)</td></tr>
-<tr><td>Düğme yazısı</td><td class="num">mürekkep / mercan</td><td class="num">${surfaceContrast(color.onAccent, color.accent)}</td><td>Mercan düğmenin üstünde</td></tr>
-<tr><td>Mercan nokta</td><td class="num">coral 500</td><td class="num">${surfaceContrast(color.accent, color.primary)}</td><td>Süs; metin taşımaz, tek başına bilgi vermez</td></tr></tbody></table></div>
+<tr><td>Düğme yazısı</td><td class="num">beyaz / mercan</td><td class="num">${surfaceContrast(color.onAccent, color.accent)}</td><td>Yalnız mercan dönüşüm düğmesinin yazısı ve ikonu; 4,5 : 1 kuralının bilinçli istisnasıdır (en az 3,9 : 1), daha koyu mercan yıkıcı kırmızıya karışır</td></tr>
+<tr><td>Mercan nokta</td><td class="num">accent</td><td class="num">${surfaceContrast(color.accent, color.primary)}</td><td>Süs; metin taşımaz, tek başına bilgi vermez</td></tr></tbody></table></div>
 <div class="ratio" aria-label="Kullanım oranı"><span class="lbl" style="flex:60">Beyaz yüzey</span><span class="lbl" style="flex:30;background:${color.primary};color:#fff">Kobalt</span><span class="lbl" style="flex:7;background:${color.ink};color:#fff">Mürekkep</span><span class="lbl" style="flex:3;background:${color.accent};color:${color.onAccent};padding:0 4px;justify-content:center">•</span></div>
 <div class="cols c3" style="margin-top:36px">
 <div class="cell"><span class="lbl">Mercan</span><p style="margin-top:8px">Mercan noktadır. İşaretin noktası, başlığın noktası ve yüzey başına en fazla bir dönüşüm düğmesi (“Teklif alın”) mercandır. Mercan geniş alan, metin ya da ikinci bir düğme olmaz.</p></div>

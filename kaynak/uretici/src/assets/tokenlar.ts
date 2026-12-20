@@ -17,8 +17,9 @@ const roles = [
   ['primary-soft', ''],
   ['primary-text', ''],
   ['accent', 'coral: the dot, the full stop and the one conversion button'],
-  ['accent-hover', ''],
-  ['on-accent', 'ink on coral'],
+  ['accent-hover', 'darker coral on hover'],
+  ['accent-active', 'darker still when pressed'],
+  ['on-accent', 'white: text and icons on coral'],
   ['text', 'ink'],
   ['text-2', ''],
   ['text-3', ''],
@@ -56,7 +57,7 @@ ${lines.join('\n')}
   --hd-surface-rule: ${color.surfaceRule};
   --hd-surface-gradient: linear-gradient(180deg, var(--hd-primary) 0%, var(--hd-primary) 50%, var(--hd-primary-hover) 100%);
 
-  /* Scales */
+  /* Scales: the raw steps of each hue; the brand roles above are the values to use */
 ${scale('cobalt', cobalt).join('\n')}
 ${scale('coral', coral).join('\n')}
 ${scale('ink', ink).join('\n')}

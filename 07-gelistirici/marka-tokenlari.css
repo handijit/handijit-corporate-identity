@@ -1,5 +1,5 @@
 /*
- * Han Dijit brand tokens · corporate identity 4.0
+ * Han Dijit brand tokens · corporate identity 4.1
  *
  * Generated, do not edit: run `npm run uret` in kaynak/uretici.
  * Source of truth: @handijitcom/ui/design (themes.light, scales, fonts); the website uses the same role names.
@@ -13,13 +13,14 @@
   --hd-on-primary:     #ffffff; /* text on cobalt */
   --hd-primary-soft:   #f4f7fd;
   --hd-primary-text:   #053dea;
-  --hd-accent:         #fb6041; /* coral: the dot, the full stop and the one conversion button */
-  --hd-accent-hover:   #f99884;
-  --hd-on-accent:      #091122; /* ink on coral */
+  --hd-accent:         #e54728; /* coral: the dot, the full stop and the one conversion button */
+  --hd-accent-hover:   #d73817; /* darker coral on hover */
+  --hd-accent-active:  #cf300c; /* darker still when pressed */
+  --hd-on-accent:      #ffffff; /* white: text and icons on coral */
   --hd-text:           #091122; /* ink */
   --hd-text-2:         #515b6e;
-  --hd-text-3:         #677083;
-  --hd-bg-page:        #fafbfe;
+  --hd-text-3:         #626c7f;
+  --hd-bg-page:        #f4f6fb;
   --hd-bg-surface:     #ffffff; /* paper */
   --hd-border:         #dee3ed;
 
@@ -28,7 +29,7 @@
   --hd-surface-rule: #adc6f7;
   --hd-surface-gradient: linear-gradient(180deg, var(--hd-primary) 0%, var(--hd-primary) 50%, var(--hd-primary-hover) 100%);
 
-  /* Scales */
+  /* Scales: the raw steps of each hue; the brand roles above are the values to use */
   --hd-cobalt-50: #f4f7fd;
   --hd-cobalt-100: #e6edfb;
   --hd-cobalt-200: #cfddf9;

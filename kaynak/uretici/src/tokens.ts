@@ -11,7 +11,11 @@ export const color = {
   primaryHover: light['primary-hover'],
   primaryActive: light['primary-active'],
   onPrimary: light['on-primary'],
+  /** Brand coral: the logo dot, the full stop and the one conversion button. */
   accent: light.accent,
+  accentHover: light['accent-hover'],
+  accentActive: light['accent-active'],
+  /** White: text and icons on a coral fill. */
   onAccent: light['on-accent'],
   // Cobalt surface.
   surface: light.primary,

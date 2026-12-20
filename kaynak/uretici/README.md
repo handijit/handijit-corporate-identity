@@ -38,7 +38,7 @@ Program logoları burada üretilmez: şablon ve üretim `@handijitcom/program-id
 
 ## Notlar
 
-- Kobalt yüzeyde küçük metin beyaz ya da cobalt 50'dir ve 4,5 : 1'in az üstündedir. `src/check.ts` her görselde metnin altındaki en açık pikseli ölçer; parıltı ya da nokta ızgarası küçük metnin altına kayarsa üretim hata verir.
+- Kobalt yüzeyde küçük metin beyaz ya da cobalt 50'dir ve 4,5 : 1'in az üstündedir. `src/check.ts` her görselde metnin altındaki en açık pikseli ölçer; parıltı ya da nokta ızgarası küçük metnin altına kayarsa üretim hata verir. Tek istisna mercan dönüşüm düğmesinin beyaz yazısıdır: `@handijitcom/ui`'daki gibi en az 3,9 : 1 aranır.
 
 - PDF'ler RGB'dir. Matbaa CMYK'ya çevirip prova göndermelidir (kılavuz, bölüm 12).
 - SVG'lerde metin canlıdır ve kullanılan karakterlerin font alt kümeleri gömülüdür; tasarım programında düzenlemek için `02-font` fontlarını yükleyin.

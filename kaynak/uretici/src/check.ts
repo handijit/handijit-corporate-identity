@@ -1,11 +1,14 @@
 import { Resvg } from '@resvg/resvg-js';
 
 import { type FontKey, measure } from './fonts.ts';
-import { contrast } from './tokens.ts';
+import { color, contrast } from './tokens.ts';
 
 // Legibility guard for the cobalt surface. White and cobalt 50 sit only a little above 4.5:1 on cobalt 600, so a
 // glow or the dot grid drifting under small text would break it. Each text is checked against the lightest pixel
 // of the image beneath it (the same SVG with its text removed); a text below its threshold stops the run.
+// The conversion button's white label on coral is the one exception, gated at 3.9:1 as in @handijitcom/ui: no
+// coral of the brand's hue that is darker still stays apart from the destructive red.
+const CONVERSION_LABEL_MIN = 3.9;
 
 const toHex = (r: number, g: number, b: number) => `#${[r, g, b].map(v => v.toString(16).padStart(2, '0')).join('')}`;
 
@@ -30,15 +33,19 @@ export function checkLegibility(name: string, svg: string, width: number, render
     const y = Number(attr('y'));
     // Small text needs 4.5:1, large text (24 px and up, or 18.7 px bold) 3:1 (WCAG 1.4.3).
     const threshold = size >= 24 ? 3 : 4.5;
+    const onCoral = fill.toLowerCase() === color.onAccent.toLowerCase();
     let lightest = 21;
+    let failed = false;
     for (let py = Math.max(0, Math.floor((y - size * 0.75) * scale)); py < Math.min(ground.height, Math.ceil(y * scale)); py += 1) {
       for (let px = Math.max(0, Math.floor(x0 * scale)); px < Math.min(ground.width, Math.ceil((x0 + w) * scale)); px += 2) {
         const i = (py * ground.width + px) * 4;
-        const ratio = contrast(fill, toHex(pixels[i]!, pixels[i + 1]!, pixels[i + 2]!));
+        const under = toHex(pixels[i]!, pixels[i + 1]!, pixels[i + 2]!);
+        const ratio = contrast(fill, under);
         if (ratio < lightest) lightest = ratio;
+        if (ratio < (onCoral && under === color.accent.toLowerCase() ? CONVERSION_LABEL_MIN : threshold)) failed = true;
       }
     }
-    if (lightest < threshold) throw new Error(`${name}: "${content}" is ${lightest.toFixed(2)}:1 on its ground (needs ${threshold}:1)`);
+    if (failed) throw new Error(`${name}: "${content}" is ${lightest.toFixed(2)}:1 on its ground (needs ${threshold}:1)`);
     if (size < 24 && lightest < worst.worst) worst = { worst: lightest, text: content };
   }
   return worst;

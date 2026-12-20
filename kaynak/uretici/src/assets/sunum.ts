@@ -158,6 +158,9 @@ function closingLayout(): string {
 
 /** Re-colours the runs a slide sets explicitly, for the cobalt behind it. */
 function recolour(xml: string): string {
+  // A run that is only a full stop is the title's stop: it takes the current coral, whatever coral an earlier run
+  // gave it, so a coral change never whitens it and never adds a second stop.
+  xml = xml.replace(/(<a:r><a:rPr[^>]*><a:solidFill><a:srgbClr val=")[0-9A-F]{6}("\/><\/a:solidFill>(?:(?!<\/a:r>)[\s\S])*?<a:t>\.<\/a:t><\/a:r>)/g, `$1${CORAL}$2`);
   // Any colour but coral: the template's scheme colours on the first run, an earlier palette on later runs.
   const fill = '<a:solidFill>(?:<a:schemeClr val="(?:tx1|bg1)"\\/>|<a:srgbClr val="(?!' + CORAL + ')[0-9A-F]{6}"\\/>)<\\/a:solidFill>';
   return xml
